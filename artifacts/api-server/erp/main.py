@@ -6,7 +6,6 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Depends, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -524,6 +523,11 @@ def seed_db(db: Session):
     db.commit()
 
 
+@app.get("/api/healthz")
+def healthz():
+    return {"status": "ok"}
+
+
 @app.on_event("startup")
 def startup():
     Base.metadata.create_all(bind=engine)
@@ -532,12 +536,6 @@ def startup():
         seed_db(db)
     finally:
         db.close()
-
-
-# --- Static Files (must be last) ---
-static_dir = BASE_DIR / "static"
-static_dir.mkdir(exist_ok=True)
-app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
 
 
 if __name__ == "__main__":

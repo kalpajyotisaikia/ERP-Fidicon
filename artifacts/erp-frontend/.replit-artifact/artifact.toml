@@ -19,7 +19,7 @@ run = "pnpm --filter @workspace/erp-frontend run dev"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/erp-frontend", "run", "build" ]
-publicDir = "artifacts/erp-frontend/dist/public"
+publicDir = "artifacts/erp-frontend/dist"
 serve = "static"
 
 [[services.production.rewrites]]
