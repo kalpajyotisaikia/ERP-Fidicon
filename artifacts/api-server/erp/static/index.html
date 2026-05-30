@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ERP Pro</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <span class="brand-name">ERP Pro</span>
+      </div>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="/index.html"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a></li>
+      <li><a href="/customers.html"><i class="bi bi-people-fill"></i> Customers</a></li>
+      <li><a href="/sales.html"><i class="bi bi-graph-up-arrow"></i> Sales</a></li>
+      <li id="navUsers"><a href="/users.html"><i class="bi bi-person-badge-fill"></i> Team</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarAvatar"></div>
+        <div>
+          <div class="user-name" id="sidebarName"></div>
+          <div class="user-role" id="sidebarRole"></div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()"><i class="bi bi-box-arrow-right me-1"></i>Sign out</button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Your sales overview at a glance</p>
+      </div>
+      <a href="/sales.html" class="btn-primary-custom"><i class="bi bi-plus-lg"></i> New Sale</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="bi bi-currency-dollar"></i></div>
+        <div class="stat-label">Total Revenue Won</div>
+        <div class="stat-value" id="statRevenue">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+        <div class="stat-label">Total Customers</div>
+        <div class="stat-value" id="statCustomers">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="bi bi-briefcase-fill"></i></div>
+        <div class="stat-label">Total Deals</div>
+        <div class="stat-value" id="statDeals">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="bi bi-trophy-fill"></i></div>
+        <div class="stat-label">Deals Won</div>
+        <div class="stat-value" id="statWon">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><i class="bi bi-clock-fill"></i></div>
+        <div class="stat-label">Pending Deals</div>
+        <div class="stat-value" id="statPending">—</div>
+      </div>
+    </div>
+
+    <div class="content-body">
+      <div class="chart-grid">
+        <!-- Pipeline chart -->
+        <div class="chart-card">
+          <h3 class="chart-card-title">Deal Pipeline</h3>
+          <div style="height:220px;position:relative;">
+            <canvas id="pipelineChart"></canvas>
+          </div>
+        </div>
+        <!-- Rep leaderboard -->
+        <div class="chart-card">
+          <h3 class="chart-card-title">Sales by Rep</h3>
+          <div id="repList"><div class="empty-state"><i class="bi bi-bar-chart-fill"></i><p>Loading...</p></div></div>
+        </div>
+      </div>
+
+      <!-- Recent sales -->
+      <div class="table-card mt-4">
+        <div class="table-card-header">
+          <h3 class="table-card-title">Recent Sales</h3>
+          <a href="/sales.html" class="text-decoration-none small text-primary">View all <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Customer</th>
+                <th>Sales Rep</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentSalesTbody">
+              <tr class="loading-row"><td colspan="5"><div class="spinner-border spinner-border-sm me-2" role="status"></div>Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
