@@ -1,13 +1,13 @@
 kind = "api"
-previewPath = "/"
-title = "ERP System"
+previewPath = "/api"
+title = "ERP API Server"
 version = "1.0.0"
 id = "3B4_FFSkEVBkAeYMFRJ2e"
 
 [[services]]
 localPort = 8080
 name = "ERP Server"
-paths = ["/"]
+paths = ["/api"]
 
 [services.development]
 run = "bash /home/runner/workspace/artifacts/api-server/erp/start.sh"
