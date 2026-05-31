@@ -1,0 +1,167 @@
+kalpajyotisaikia@Kalpajyotis-MacBook-Pro Fidicon % cd artifacts/api-server/erp
+kalpajyotisaikia@Kalpajyotis-MacBook-Pro erp % uv venv .venv --python 3.13
+Using CPython 3.13.5 interpreter at: /Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+kalpajyotisaikia@Kalpajyotis-MacBook-Pro erp % uv pip install --python .venv/bin/python -r requirements.txt
+Resolved 29 packages in 2.53s
+  × Failed to build `pydantic-core==2.14.1`
+  ├─▶ The build backend returned an error
+  ╰─▶ Call to `maturin.build_wheel` failed (exit status: 1)
+
+      [stdout]
+      cargo 1.96.0 (30a34c682 2026-05-25)
+      Rust not found, installing into a temporary directory
+      Running `maturin pep517 build-wheel -i /Users/kalpajyotisaikia/.cache/uv/builds-v0/.tmpzDcNso/bin/python --compatibility off`
+
+      [stderr]
+      Python reports SOABI: cpython-313-darwin
+      Computed rustc target triple: aarch64-apple-darwin
+      Installation directory: /Users/kalpajyotisaikia/Library/Caches/puccinialin
+      Rustup already downloaded
+      Installing rust to /Users/kalpajyotisaikia/Library/Caches/puccinialin/rustup
+      warn: It looks like you have an existing rustup settings file at:
+      warn: /Users/kalpajyotisaikia/Library/Caches/puccinialin/rustup/settings.toml
+      warn: Rustup will install the default toolchain as specified in the settings file,
+      warn: instead of the one inferred from the default host triple.
+      info: profile set to minimal
+      info: setting default host triple to aarch64-apple-darwin
+      warn: Updating existing toolchain, profile choice will be ignored
+      info: syncing channel updates for stable-aarch64-apple-darwin
+      info: default toolchain set to stable-aarch64-apple-darwin
+      Checking if cargo is installed
+      📦 Including license file `LICENSE`
+      🍹 Building a mixed python/rust project
+      🐍 Found CPython 3.13 at /Users/kalpajyotisaikia/.cache/uv/builds-v0/.tmpzDcNso/bin/python
+      🔗 Found pyo3 bindings
+      📡 Using build options features, bindings from pyproject.toml
+      💻 Using `MACOSX_DEPLOYMENT_TARGET=11.0` for aarch64-apple-darwin by default
+         Compiling autocfg v1.1.0
+         Compiling proc-macro2 v1.0.69
+         Compiling unicode-ident v1.0.10
+         Compiling target-lexicon v0.12.9
+         Compiling quote v1.0.29
+         Compiling python3-dll-a v0.2.9
+         Compiling once_cell v1.18.0
+         Compiling libc v0.2.147
+         Compiling static_assertions v1.1.0
+         Compiling heck v0.4.1
+         Compiling version_check v0.9.4
+         Compiling lexical-util v0.8.5
+         Compiling num-traits v0.2.16
+         Compiling cfg-if v1.0.0
+         Compiling num-integer v0.1.45
+         Compiling lock_api v0.4.10
+         Compiling parking_lot_core v0.9.8
+         Compiling rustversion v1.0.13
+         Compiling num-bigint v0.4.4
+         Compiling memoffset v0.9.0
+         Compiling scopeguard v1.1.0
+         Compiling tinyvec_macros v0.1.1
+         Compiling pyo3-build-config v0.20.0
+         Compiling smallvec v1.11.1
+         Compiling tinyvec v1.6.0
+         Compiling syn v2.0.38
+         Compiling pyo3-macros-backend v0.20.0
+         Compiling lexical-parse-integer v0.8.6
+         Compiling lexical-write-integer v0.8.5
+         Compiling ahash v0.8.6
+         Compiling serde v1.0.190
+         Compiling memchr v2.6.3
+         Compiling strum_macros v0.25.3
+         Compiling aho-corasick v1.0.2
+         Compiling pyo3-macros v0.20.0
+         Compiling parking_lot v0.12.1
+         Compiling serde_derive v1.0.190
+         Compiling pyo3-ffi v0.20.0
+         Compiling pyo3 v0.20.0
+         Compiling lexical-write-float v0.8.5
+         Compiling lexical-parse-float v0.8.5
+         Compiling getrandom v0.2.10
+         Compiling unicode-normalization v0.1.22
+         Compiling regex-syntax v0.8.2
+         Compiling unicode-bidi v0.3.13
+         Compiling unindent v0.2.3
+         Compiling equivalent v1.0.1
+         Compiling serde_json v1.0.108
+         Compiling zerocopy v0.7.20
+         Compiling indoc v2.0.4
+         Compiling hashbrown v0.14.0
+         Compiling percent-encoding v2.3.0
+         Compiling form_urlencoded v1.2.0
+         Compiling regex-automata v0.4.3
+         Compiling indexmap v2.0.0
+         Compiling idna v0.4.0
+         Compiling strum v0.25.0
+         Compiling lexical-core v0.8.5
+         Compiling pydantic-core v2.14.1 (/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src)
+         Compiling itoa v1.0.8
+         Compiling ryu v1.0.14
+         Compiling regex v1.10.2
+         Compiling url v2.4.1
+         Compiling enum_dispatch v0.3.12
+         Compiling uuid v1.5.0
+         Compiling base64 v0.21.5
+         Compiling speedate v0.13.0
+      error: failed to run custom build command for `pydantic-core v2.14.1 (/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src)`
+
+      Caused by:
+        process didn't exit successfully:
+      `/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src/target/release/build/pydantic-core-973ce42fcc759afe/build-script-build` (exit status:
+      101)
+        --- stdout
+        cargo:rustc-cfg=Py_3_6
+        cargo:rustc-cfg=Py_3_7
+        cargo:rustc-cfg=Py_3_8
+        cargo:rustc-cfg=Py_3_9
+        cargo:rustc-cfg=Py_3_10
+        cargo:rustc-cfg=Py_3_11
+        cargo:rustc-cfg=Py_3_12
+        cargo:rustc-cfg=Py_3_13
+        cargo:rerun-if-changed=python/pydantic_core/core_schema.py
+        cargo:rerun-if-changed=generate_self_schema.py
+
+        --- stderr
+        Traceback (most recent call last):
+          File "/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src/generate_self_schema.py", line 192, in eval_forward_ref
+            return type_._evaluate(core_schema.__dict__, None, set())
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        TypeError: ForwardRef._evaluate() missing 1 required keyword-only argument: 'recursive_guard'
+
+        During handling of the above exception, another exception occurred:
+
+        Traceback (most recent call last):
+          File "/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src/generate_self_schema.py", line 240, in <module>
+            main()
+            ~~~~^^
+          File "/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src/generate_self_schema.py", line 210, in main
+            value = get_schema(s, definitions)
+          File "/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src/generate_self_schema.py", line 54, in get_schema
+            return type_dict_schema(obj, definitions)
+          File "/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src/generate_self_schema.py", line 152, in type_dict_schema
+            field_type = eval_forward_ref(field_type)
+          File "/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src/generate_self_schema.py", line 195, in eval_forward_ref
+            return type_._evaluate(core_schema.__dict__, None)
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        TypeError: ForwardRef._evaluate() missing 1 required keyword-only argument: 'recursive_guard'
+
+        thread 'main' (503978) panicked at build.rs:29:9:
+        generate_self_schema.py failed with exit status: 1
+        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+      warning: build failed, waiting for other jobs to finish...
+      💥 maturin failed
+        Caused by: Failed to build a native library through cargo
+        Caused by: Cargo build finished with "exit status: 101": `env -u CARGO MACOSX_DEPLOYMENT_TARGET="11.0" PYO3_BUILD_EXTENSION_MODULE="1"
+      PYO3_ENVIRONMENT_SIGNATURE="cpython-3.13-64bit" PYO3_PYTHON="/Users/kalpajyotisaikia/.cache/uv/builds-v0/.tmpzDcNso/bin/python"
+      PYTHON_SYS_EXECUTABLE="/Users/kalpajyotisaikia/.cache/uv/builds-v0/.tmpzDcNso/bin/python" "cargo" "rustc" "--profile" "release" "--features" "pyo3/extension-module"
+      "--message-format" "json-render-diagnostics" "--manifest-path" "/Users/kalpajyotisaikia/.cache/uv/sdists-v9/pypi/pydantic-core/2.14.1/yor2Z-_-9M0kAJNa/src/Cargo.toml" "--lib"
+      "--crate-type" "cdylib" "--" "-C" "link-args=-Wl,-install_name,@rpath/pydantic_core._pydantic_core.cpython-313-darwin.so"`
+      Error: command ['maturin', 'pep517', 'build-wheel', '-i', '/Users/kalpajyotisaikia/.cache/uv/builds-v0/.tmpzDcNso/bin/python', '--compatibility', 'off'] returned non-zero exit
+      status 1
+
+
+hint: `pydantic-core` (v2.14.1) was included because `pydantic` (v2.5.0) depends on `pydantic-core`
+hint: Build failures usually indicate a problem with the package or the build environment%                                                                                               
+kalpajyotisaikia@Kalpajyotis-MacBook-Pro erp % .venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+/Users/kalpajyotisaikia/Desktop/My Codes/Fidicon/artifacts/api-server/erp/.venv/bin/python: No module named uvicorn
+kalpajyotisaikia@Kalpajyotis-MacBook-Pro erp % 
