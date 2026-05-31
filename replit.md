@@ -1,4 +1,4 @@
-# ERP Pro
+# Fidicon ERP
 
 A company ERP system for tracking sales, customers, and sales rep assignments. Python FastAPI backend with vanilla HTML/CSS/JS frontend.
 
@@ -12,13 +12,16 @@ A company ERP system for tracking sales, customers, and sales rep assignments. P
 
 - **Backend**: Python 3.12, FastAPI, SQLAlchemy, SQLite (file: `erp.db`)
 - **Auth**: JWT tokens via python-jose, bcrypt 4.1.2 for password hashing
-- **Frontend**: Vanilla HTML/CSS/JS, Bootstrap 5 CDN, Chart.js CDN
+- **Frontend**: Vanilla HTML/CSS/JS, Bootstrap 5 CDN, Chart.js CDN — served by Vite dev server
 - **Package management**: `uv` with a `.venv` inside `artifacts/api-server/erp/`
 
 ## Where things live
 
 - `artifacts/api-server/erp/main.py` — entire FastAPI app (models, routes, seed data)
-- `artifacts/api-server/erp/static/` — all frontend HTML/CSS/JS
+- `artifacts/erp-frontend/index.html` — dashboard page (Vite root entry)
+- `artifacts/erp-frontend/public/` — all other HTML pages (login, customers, sales, users)
+- `artifacts/erp-frontend/public/css/style.css` — global styles
+- `artifacts/erp-frontend/public/js/` — vanilla JS per page
 - `artifacts/api-server/erp/requirements.txt` — Python dependencies
 - `artifacts/api-server/erp/start.sh` — startup script (kills old port, sets up venv, runs server)
 - `artifacts/api-server/erp/kill_port.py` — helper to free port 8080 before starting
@@ -29,8 +32,8 @@ A company ERP system for tracking sales, customers, and sales rep assignments. P
 - SQLite used for simplicity — no `DATABASE_URL` env var needed
 - JWT stored in `localStorage` on the client, sent as Bearer token
 - Password hashing uses `bcrypt` directly (passlib is incompatible with Python 3.12)
-- Static files served directly by FastAPI (`StaticFiles` mount at `/`)
-- API routes at `/api/*`, frontend at `/` — both served by same Python process
+- Frontend served by Vite (port 22123) at `/`; API served by FastAPI (port 8080) at `/api`
+- Shared proxy routes `/api` → FastAPI, `/` → Vite
 - Port-killing script uses multiple strategies (ss, fuser, /proc/net) to handle Replit's process management
 
 ## Product

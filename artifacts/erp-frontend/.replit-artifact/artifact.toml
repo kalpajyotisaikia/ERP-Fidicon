@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "ERP Pro"
+title = "Fidicon ERP"
 version = "1.0.0"
 id = "artifacts/erp-frontend"
 router = "path"
