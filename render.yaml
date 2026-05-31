@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: fidicon-erp
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: |
+      pip install uv
+      uv venv artifacts/api-server/erp/.venv --python 3.13
+      uv pip install --python artifacts/api-server/erp/.venv/bin/python -r artifacts/api-server/erp/requirements.txt
+      npm install -g pnpm
+      pnpm install --ignore-scripts
+      pnpm --filter @workspace/erp-frontend run build
+    startCommand: cd artifacts/api-server/erp && .venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/erp.db
+    disk:
+      name: erp-data
+      mountPath: /var/data
+      sizeGB: 1

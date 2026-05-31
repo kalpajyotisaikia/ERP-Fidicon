@@ -7,7 +7,8 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Depends, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, ForeignKey, Text, Boolean, func
 from sqlalchemy.orm import declarative_base
@@ -23,7 +24,8 @@ ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24
 
 BASE_DIR = Path(__file__).parent
-DB_PATH = BASE_DIR / "erp.db"
+# Allow DB path override via env var (used on Render with a persistent disk)
+DB_PATH = Path(os.getenv("DB_PATH", str(BASE_DIR / "erp.db")))
 DATABASE_URL = f"sqlite:///{DB_PATH}"
 
 # --- DB ---
@@ -536,6 +538,24 @@ def startup():
         seed_db(db)
     finally:
         db.close()
+
+
+# --- Serve built frontend (production) ---
+# Vite builds to artifacts/erp-frontend/dist relative to repo root.
+# Path from this file: ../../erp-frontend/dist
+DIST_DIR = (BASE_DIR / "../../erp-frontend/dist").resolve()
+
+if DIST_DIR.exists():
+    # Serve /assets/* and other static files
+    app.mount("/assets", StaticFiles(directory=DIST_DIR / "assets"), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str):
+        """Catch-all: serve index.html for SPA routing, or exact file if it exists."""
+        target = DIST_DIR / full_path
+        if target.is_file():
+            return FileResponse(target)
+        return FileResponse(DIST_DIR / "index.html")
 
 
 if __name__ == "__main__":
