@@ -54,4 +54,4 @@ A company ERP system for tracking sales, customers, and sales rep assignments. P
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Local machine runs **Python 3.13.3** — use `uv venv .venv --python 3.13` when setting up locally.
